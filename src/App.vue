@@ -28,6 +28,6 @@
     :id="post.id"
     :body="post.body"
     :colorText="post.colorText"
-    @cambiarfav="camibarfav"
+    @cambiarfavorito="camibarfav"
   ></BlogPost>
 </template>
