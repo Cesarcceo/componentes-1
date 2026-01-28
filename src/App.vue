@@ -3,11 +3,11 @@
   import BlogPost from './components/BlogPost.vue';
   import { ref } from 'vue';
 
-  const post = ref([])
+  const posts = ref([])
 
   fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
-      .then(data => post.value = data)
+      .then(data => posts.value = data)
 
 
   const favorito = ref('')
@@ -23,7 +23,7 @@
     <h2>Mi Post Favorito: {{favorito}}</h2>
     <PaginatePost/>
     <BlogPost
-      v-for="post in post"
+      v-for="post in posts.slice(0, 3)"
       :key="post.id"
       :title="post.title"
       :id="post.id"
