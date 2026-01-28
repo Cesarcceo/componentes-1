@@ -20,7 +20,6 @@
 <template>
   <h1>{{message}}</h1>
   <h2>Mi Post Favorito: {{favorito}}</h2>
-  <ButtonCounter />
   <BlogPost
     v-for="post in post"
     :key="post.id"
