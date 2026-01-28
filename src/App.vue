@@ -4,6 +4,9 @@
   import { ref } from 'vue';
 
   const posts = ref([])
+  const postXPage = 10
+  const inicio = ref(0)
+  const fin = ref(postXPage)
 
   fetch('https://jsonplaceholder.typicode.com/posts')
       .then(response => response.json())
@@ -23,7 +26,7 @@
     <h2>Mi Post Favorito: {{favorito}}</h2>
     <PaginatePost/>
     <BlogPost
-      v-for="post in posts.slice(0, 3)"
+      v-for="post in posts.slice(inicio, fin)"
       :key="post.id"
       :title="post.title"
       :id="post.id"
