@@ -3,12 +3,12 @@
   import BlogPost from './components/BlogPost.vue';
   import { ref } from 'vue';
 
-  const post = ref([
-    {title: 'Post 1', id: '1', body: 'Contenido del post 1', colorText: 'primary'},
-    {title: 'Post 2', id: '2', body: 'Contenido del post 2', colorText: 'secondary'},
-    {title: 'Post 3', id: '3', body: 'Contenido del post 3', colorText: 'success'},
-    {title: 'Post 4', id: '4', colorText: 'success'},
-  ])
+  const post = ref([])
+
+  fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(data => post.value = data)
+
 
   const favorito = ref('')
 
