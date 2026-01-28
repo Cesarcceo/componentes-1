@@ -3,10 +3,12 @@
 defineProps({
     title: String,
     id: String,
-    body: String,
-    colorText: String
+    body: {
+        type: String,
+        default: 'No hay contenido',
+    },
+    colorText: String,
 });
-
 </script>
 
 <template>
