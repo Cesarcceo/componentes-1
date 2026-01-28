@@ -33,9 +33,11 @@
 
 <template>
   <div class="container">
-    <h1>{{message}}</h1>
     <h2>Mi Post Favorito: {{favorito}}</h2>
     <PaginatePost
+      :inicio=inicio
+      :fin=fin
+      :posts-lenght=posts.length
       @next="next"
       @preview="preview"
     />
@@ -45,7 +47,6 @@
       :title="post.title"
       :id="post.id"
       :body="post.body"
-      :colorText="post.colorText"
       @cambiarfavorito="camibarfav"
       class="mb-2"
     ></BlogPost>
