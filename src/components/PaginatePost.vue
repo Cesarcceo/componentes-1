@@ -1,5 +1,13 @@
 <script setup>
-    const emit = defineEmits(["next", "preview"])
+import { computed } from 'vue';
+
+    defineProps({
+        inicio: Number,
+        fin: Number,
+        postsLenght: Number
+    })
+    
+    const emit = defineEmits(["preview","next"])
 </script>
 
 <template>
@@ -7,12 +15,14 @@
         <button 
             type="button" 
             class="btn btn-outline-primary"
-            @click="$emit('preview')"
+            :disabled="!(inicio > 0)"
+            @click="emit('preview')"
         >Previus</button>
         <button 
             type="button" 
             class="btn btn-outline-primary"
-            @click="$emit('next')"
+            :disabled="postsLenght <= fin"
+            @click="emit('next')"
         >Next</button>
     </div>
 </template>
