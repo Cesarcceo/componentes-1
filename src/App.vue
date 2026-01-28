@@ -1,5 +1,5 @@
 <script setup>
-  import ButtonCounter from './components/ButtonCounter.vue';
+  import PaginatePost from './components/PaginatePost.vue';
   import BlogPost from './components/BlogPost.vue';
   import { ref } from 'vue';
 
@@ -18,15 +18,19 @@
 </script>
 
 <template>
-  <h1>{{message}}</h1>
-  <h2>Mi Post Favorito: {{favorito}}</h2>
-  <BlogPost
-    v-for="post in post"
-    :key="post.id"
-    :title="post.title"
-    :id="post.id"
-    :body="post.body"
-    :colorText="post.colorText"
-    @cambiarfavorito="camibarfav"
-  ></BlogPost>
+  <div class="container">
+    <h1>{{message}}</h1>
+    <h2>Mi Post Favorito: {{favorito}}</h2>
+    <PaginatePost/>
+    <BlogPost
+      v-for="post in post"
+      :key="post.id"
+      :title="post.title"
+      :id="post.id"
+      :body="post.body"
+      :colorText="post.colorText"
+      @cambiarfavorito="camibarfav"
+      class="mb-2"
+    ></BlogPost>
+  </div>
 </template>
