@@ -18,13 +18,27 @@
   const camibarfav = (title) => {
     favorito.value = title;
   }
+
+  const next = () => {
+    inicio.value += postXPage;
+    fin.value += postXPage;
+  }
+
+  const preview = () => {
+    inicio.value -= postXPage;
+    fin.value -= postXPage;
+  }
+
 </script>
 
 <template>
   <div class="container">
     <h1>{{message}}</h1>
     <h2>Mi Post Favorito: {{favorito}}</h2>
-    <PaginatePost/>
+    <PaginatePost
+      @next="next"
+      @preview="preview"
+    />
     <BlogPost
       v-for="post in posts.slice(inicio, fin)"
       :key="post.id"
